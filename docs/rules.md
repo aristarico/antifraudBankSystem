@@ -11,8 +11,13 @@ Rules are configured in `app/config.py`. Each triggered rule adds points to the 
 | `card_not_present` | 8 | Channel is `card_not_present` |
 | `repeated_declines` | 25 | At least two earlier declined transactions exist in the preceding 24 hours |
 | `account_change` | 20 | An account profile change was marked within the preceding 24 hours |
+| `amount_spike` | 20 | At least five earlier transactions in the same currency exist and the event is at least four times their average amount |
+| `new_merchant` | 10 | Merchant ID has never appeared on the account |
+| `new_ip` | 15 | IP address has never appeared on the account |
+| `high_velocity_value` | 25 | This transaction and same-currency transactions in the preceding velocity window total at least 3,000 |
+| `night_activity` | 8 | Event time is between 00:00 and 04:59 UTC |
 
-The default cutoffs are configured as `REVIEW_THRESHOLD=30`, `DECLINE_THRESHOLD=70`, and `AUTO_BLOCK_CARD_THRESHOLD=85`.
+The default cutoffs are configured as `REVIEW_THRESHOLD=30`, `DECLINE_THRESHOLD=70`, and `AUTO_BLOCK_CARD_THRESHOLD=85`. All new signals are enabled by default and have fixed illustrative settings in `app/config.py`; transaction amounts are compared only within the same currency. Times for the overnight signal are evaluated in UTC because event timestamps are normalized before scoring.
 
 | Score | Decision | Transaction status | System action |
 |---:|---|---|---|

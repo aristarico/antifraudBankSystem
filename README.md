@@ -15,7 +15,7 @@ This is a development reference implementation, not a production banking control
 
 - Customer, account, and tokenized card registry
 - Transaction event ingestion with idempotency keys
-- Rules for large value, rapid spending, new device, unusual geography, card-not-present activity, and repeated declines
+- Rules for large value, rapid spending, new device, unusual geography, first-seen merchant/IP, amount spikes, overnight activity, card-not-present activity, and repeated declines
 - Weighted risk score and decision thresholds (`approve`, `review`, `decline`)
 - Automatic review case creation and configurable high-risk mitigation
 - Case queue, assignment, status updates, and analyst notes
