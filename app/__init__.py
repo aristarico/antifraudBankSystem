@@ -1,0 +1,1 @@
+"""SentinelBank application package."""
